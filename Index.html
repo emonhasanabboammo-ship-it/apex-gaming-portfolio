@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX // Ultimate Gaming Tournaments</title>
+    <meta name="description" content="Premium gaming tournament landing page for elite players.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#ff4655',
+                            dark: '#0f172a',
+                            surface: '#1e293b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gaming-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gaming-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(255, 70, 85, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-100 font-sans selection:bg-brand-primary selection:text-white">
+
+    <header 
+        x-data="{ mobileMenuOpen: false, isSticky: false }" 
+        @scroll.window="isSticky = (window.pageYOffset > 20) ? true : false"
+        :class="{ 'glass shadow-2xl': isSticky, 'bg-transparent py-6': !isSticky }"
+        class="fixed w-full z-50 transition-all duration-300 py-4 px-6"
+    >
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-display text-3xl font-bold tracking-tighter text-white">
+                APEX<span class="text-brand-primary">//</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 font-medium uppercase text-sm tracking-widest">
+                <a href="#features" class="hover:text-brand-primary transition">Features</a>
+                <a href="#tournaments" class="hover:text-brand-primary transition">Tournaments</a>
+                <a href="#pricing" class="hover:text-brand-primary transition">Membership</a>
+                <a href="#contact" class="hover:text-brand-primary transition">Support</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="#" class="bg-brand-primary hover:bg-red-600 px-6 py-2 rounded-sm font-bold uppercase text-xs transition-transform active:scale-95 inline-block">
+                    Join League
+                </a>
+            </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" x-transition class="absolute top-full left-0 w-full bg-brand-dark p-6 md:hidden border-b border-white/10">
+            <nav class="flex flex-col space-y-4 items-center">
+                <a href="#features" @click="mobileMenuOpen = false" class="text-xl">Features</a>
+                <a href="#tournaments" @click="mobileMenuOpen = false" class="text-xl">Tournaments</a>
+                <a href="#pricing" @click="mobileMenuOpen = false" class="text-xl">Membership</a>
+                <a href="#contact" @click="mobileMenuOpen = false" class="bg-brand-primary px-8 py-3 rounded-full uppercase font-bold text-sm tracking-widest">Join Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="relative min-h-screen flex items-center pt-28 pb-12 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-primary/10 rounded-full blur-[120px] -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-brand-primary font-display font-bold tracking-[0.3em] uppercase mb-4 block">E-Sports Excellence</span>
+                <h1 class="text-5xl md:text-8xl font-display font-bold leading-none mb-6">
+                    DEFY THE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-purple-500 uppercase">Ordinary</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-md">
+                    The world's most advanced tournament platform for professional gamers. Low latency, massive prize pools, and global recognition.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#tournaments" class="bg-brand-primary px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-brand-primary transition-all duration-300">
+                        Enter Arena
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative w-full">
+                <div class="aspect-square bg-brand-surface border border-white/10 rounded-2xl overflow-hidden shadow-2xl shadow-brand-primary/20">
+                    <img src="https://placehold.co/600x600/1e293b/ff4655?text=Apex+Gaming+Art" alt="Hero Image" class="w-full h-full object-cover opacity-80">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold mb-4 uppercase tracking-wider">Engineered for Victory</h2>
+                <div class="h-1 w-20 bg-brand-primary mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="gaming-card p-8 bg-brand-surface border border-white/5 rounded-xl">
+                    <div class="w-12 h-12 bg-brand-primary/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-display tracking-wide uppercase">Zero Latency</h3>
+                    <p class="text-gray-400">Optimized servers worldwide ensuring sub-10ms response times for critical moments.</p>
+                </div>
+                <div class="gaming-card p-8 bg-brand-surface border border-white/5 rounded-xl">
+                    <div class="w-12 h-12 bg-brand-primary/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-display tracking-wide uppercase">Pro Protection</h3>
+                    <p class="text-gray-400">Military-grade anti-cheat engine integrated into every tournament lobby for fair play.</p>
+                </div>
+                <div class="gaming-card p-8 bg-brand-surface border border-white/5 rounded-xl">
+                    <div class="w-12 h-12 bg-brand-primary/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-display tracking-wide uppercase">Fast Payouts</h3>
+                    <p class="text-gray-400">Automated prize distribution system—get your winnings in 24 hours or less.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tournaments" class="py-24 bg-brand-surface/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-display font-bold mb-12 text-center uppercase tracking-widest">Active Leagues</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="gaming-card bg-brand-surface border border-white/10 rounded-2xl overflow-hidden">
+                    <img src="https://placehold.co/600x400/1e293b/ff4655?text=PUBG+Mobile" alt="Tournament" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase font-display">Apex Duo Cup</h3>
+                        <p class="text-gray-400 text-sm mb-4">Starts: April 30, 2026</p>
+                        <a href="#" class="block text-center bg-brand-primary py-2 font-bold uppercase text-xs tracking-widest">Register Now</a>
+                    </div>
+                </div>
+                <div class="gaming-card bg-brand-surface border border-white/10 rounded-2xl overflow-hidden">
+                    <img src="https://placehold.co/600x400/1e293b/ff4655?text=Free+Fire" alt="Tournament" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase font-display">Fast Rusher 1v1</h3>
+                        <p class="text-gray-400 text-sm mb-4">Prize: $500 Weekly</p>
+                        <a href="#" class="block text-center bg-brand-primary py-2 font-bold uppercase text-xs tracking-widest">Register Now</a>
+                    </div>
+                </div>
+                <div class="gaming-card bg-brand-surface border border-white/10 rounded-2xl overflow-hidden">
+                    <img src="https://placehold.co/600x400/1e293b/ff4655?text=Valorant" alt="Tournament" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase font-display">Elite Pro S1</h3>
+                        <p class="text-gray-400 text-sm mb-4">Invitational Only</p>
+                        <a href="#" class="block text-center bg-brand-primary py-2 font-bold uppercase text-xs tracking-widest">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="font-display text-3xl font-bold tracking-tighter mb-6">
+                APEX<span class="text-brand-primary">//</span>
+            </div>
+            <div class="flex justify-center space-x-8 mb-8">
+                <a href="#" class="text-gray-400 hover:text-brand-primary transition uppercase text-xs font-bold tracking-widest">Twitter</a>
+                <a href="#" class="text-gray-400 hover:text-brand-primary transition uppercase text-xs font-bold tracking-widest">Discord</a>
+                <a href="#" class="text-gray-400 hover:text-brand-primary transition uppercase text-xs font-bold tracking-widest">Twitch</a>
+            </div>
+            <p class="text-gray-600 text-xs uppercase tracking-widest">&copy; 2026 Apex Tournaments. Built for the elite.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
